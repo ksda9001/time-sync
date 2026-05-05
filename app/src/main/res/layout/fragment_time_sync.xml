@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:clipToPadding="false"
-    android:paddingBottom="24dp"
+    android:paddingBottom="136dp"
     android:scrollbars="none">
 
     <LinearLayout
@@ -265,7 +265,7 @@
             <com.google.android.material.switchmaterial.SwitchMaterial
                 android:id="@+id/bootSwitch"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_marginTop="12dp"
                 android:text="@string/boot_sync_switch"
                 android:textColor="@color/ink_deep" />
@@ -273,7 +273,7 @@
             <com.google.android.material.switchmaterial.SwitchMaterial
                 android:id="@+id/periodicSwitch"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_marginTop="8dp"
                 android:text="@string/periodic_sync_switch"
                 android:textColor="@color/ink_deep" />
@@ -289,15 +289,17 @@
                 <com.google.android.material.textfield.MaterialAutoCompleteTextView
                     android:id="@+id/intervalMenu"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:inputType="none"
+                    android:paddingStart="30dp"
+                    android:paddingEnd="30dp"
                     android:textColor="@color/ink_deep" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <TextView
                 android:id="@+id/scheduleSummaryValue"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_marginTop="14dp"
                 android:background="@drawable/bg_glass_panel"
                 android:padding="16dp"

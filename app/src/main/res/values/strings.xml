@@ -5,6 +5,7 @@
     <string name="header_summary">Compare system time with high-precision network time, sync through Shizuku, and manage the system NTP source.</string>
     <string name="tab_time_sync">Sync</string>
     <string name="tab_ntp_settings">NTP</string>
+    <string name="cd_main_tabs">Main navigation tabs</string>
 
     <string name="time_sync_title">Live Time Sync</string>
     <string name="time_sync_summary">Inspect system time, NTP time, and current offset, then run a high-precision time sync when needed.</string>

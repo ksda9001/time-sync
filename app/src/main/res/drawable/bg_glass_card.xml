@@ -3,11 +3,11 @@
     <corners android:radius="32dp" />
     <gradient
         android:angle="315"
-        android:centerColor="@color/glass_surface_strong"
-        android:endColor="@color/expressive_surface_container"
-        android:startColor="@color/glass_surface_strong"
+        android:centerColor="?attr/colorSurfaceContainerHigh"
+        android:endColor="?attr/colorSurfaceContainerLow"
+        android:startColor="?attr/colorSurfaceContainerHighest"
         android:type="linear" />
     <stroke
         android:width="1dp"
-        android:color="@color/expressive_outline_variant" />
+        android:color="?attr/colorOutlineVariant" />
 </shape>

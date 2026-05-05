@@ -5,6 +5,7 @@
     <string name="header_summary">对比系统时间与高精度网络时间，通过 Shizuku 执行校时，并管理系统 NTP 来源。</string>
     <string name="tab_time_sync">同步</string>
     <string name="tab_ntp_settings">NTP</string>
+    <string name="cd_main_tabs">主导航标签页</string>
 
     <string name="time_sync_title">实时校时</string>
     <string name="time_sync_summary">查看系统时间、NTP 时间和当前偏移，并在需要时执行高精度时间同步。</string>

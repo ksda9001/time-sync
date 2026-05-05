@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:clipToPadding="false"
-    android:paddingBottom="24dp"
+    android:paddingBottom="136dp"
     android:scrollbars="none">
 
     <LinearLayout
@@ -133,7 +133,7 @@
                     android:id="@+id/refreshSystemStateButton"
                     style="@style/Widget.TimeSync.Button.Tonal"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:text="@string/refresh_system_state_button" />
 
@@ -141,7 +141,7 @@
                     android:id="@+id/refreshSystemNetworkTimeButton"
                     style="@style/Widget.TimeSync.Button.Secondary"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:layout_marginStart="12dp"
                     android:layout_weight="1"
                     android:text="@string/refresh_system_network_time_button" />
