@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.SystemClock
+import com.norns.timesync.R
 import com.norns.timesync.data.AppPreferences
 import com.norns.timesync.data.ScheduleMode
 import com.norns.timesync.data.ScheduleState
@@ -110,7 +111,7 @@ class SyncScheduler(private val context: Context) {
     private fun periodicPendingIntent(triggerElapsedRealtime: Long): PendingIntent {
         val intent = Intent(context, ExactSyncAlarmReceiver::class.java).apply {
             action = ACTION_PERIODIC_SYNC
-            putExtra(EXTRA_REASON, "定时同步")
+            putExtra(EXTRA_REASON, context.getString(R.string.reason_periodic_sync))
             putExtra(EXTRA_IS_PERIODIC, true)
             putExtra(EXTRA_TRIGGER_ELAPSED_REALTIME, triggerElapsedRealtime)
         }
@@ -125,7 +126,7 @@ class SyncScheduler(private val context: Context) {
     private fun bootRetryPendingIntent(attempt: Int, triggerElapsedRealtime: Long): PendingIntent {
         val intent = Intent(context, ExactSyncAlarmReceiver::class.java).apply {
             action = ACTION_BOOT_RETRY_SYNC
-            putExtra(EXTRA_REASON, if (attempt == 0) "开机同步" else "开机重试同步")
+            putExtra(EXTRA_REASON, if (attempt == 0) context.getString(R.string.reason_boot_sync) else context.getString(R.string.reason_boot_retry_sync))
             putExtra(EXTRA_IS_PERIODIC, false)
             putExtra(EXTRA_BOOT_ATTEMPT, attempt)
             putExtra(EXTRA_TRIGGER_ELAPSED_REALTIME, triggerElapsedRealtime)

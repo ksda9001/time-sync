@@ -1,4 +1,4 @@
-﻿package com.norns.timesync.scheduler
+package com.norns.timesync.scheduler
 
 import android.content.Context
 import androidx.work.Constraints
@@ -9,19 +9,20 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
+import com.norns.timesync.R
 import com.norns.timesync.data.AppPreferences
 import com.norns.timesync.sync.SyncCoordinator
 import java.util.concurrent.TimeUnit
 
 class AutoSyncWorker(
     appContext: Context,
-    params: WorkerParameters,
-) : CoroutineWorker(appContext, params) {
+    workerParams: WorkerParameters,
+) : CoroutineWorker(appContext, workerParams) {
 
     override suspend fun doWork(): Result {
         val preferences = AppPreferences(applicationContext)
         val coordinator = SyncCoordinator(applicationContext, preferences)
-        val reason = inputData.getString(KEY_REASON) ?: "后台同步"
+        val reason = inputData.getString(KEY_REASON) ?: applicationContext.getString(R.string.reason_background_sync)
         return try {
             val result = coordinator.syncNow(preferences.serverSpec, interactivePermission = false, reasonLabel = reason)
             if (result.applied) {
@@ -31,7 +32,11 @@ class AutoSyncWorker(
             }
         } catch (error: Throwable) {
             preferences.saveLastRun(
-                message = "$reason 失败：${error.message ?: "unknown error"}",
+                message = applicationContext.getString(
+                    R.string.template_action_failed,
+                    reason,
+                    error.message ?: applicationContext.getString(R.string.error_unknown),
+                ),
                 timestampMillis = System.currentTimeMillis(),
                 offsetMillis = null,
                 roundTripMillis = null,
@@ -56,7 +61,7 @@ class AutoSyncWorker(
         fun schedulePeriodic(context: Context, intervalMinutes: Int) {
             val request = PeriodicWorkRequestBuilder<AutoSyncWorker>(intervalMinutes.toLong(), TimeUnit.MINUTES)
                 .setConstraints(networkConstraint())
-                .setInputData(workDataOf(KEY_REASON to "定时同步"))
+                .setInputData(workDataOf(KEY_REASON to context.getString(R.string.reason_periodic_sync)))
                 .build()
             WorkManager.getInstance(context).enqueueUniquePeriodicWork(
                 UNIQUE_PERIODIC_WORK_NAME,

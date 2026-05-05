@@ -1,33 +1,36 @@
 package com.norns.timesync.data
 
+import androidx.annotation.StringRes
+import com.norns.timesync.R
+
 data class NtpPreset(
     val id: String,
-    val name: String,
+    @param:StringRes val nameRes: Int,
     val serverSpec: String,
-    val note: String,
-    val caution: String? = null,
+    @param:StringRes val noteRes: Int,
+    @param:StringRes val cautionRes: Int? = null,
 )
 
 object NtpPresets {
     val defaults: List<NtpPreset> = listOf(
         NtpPreset(
             id = "cloudflare",
-            name = "Cloudflare Time",
+            nameRes = R.string.preset_cloudflare_name,
             serverSpec = "time.cloudflare.com",
-            note = "Cloudflare 官方免费公共 NTP，走全球 Anycast。",
+            noteRes = R.string.preset_cloudflare_note,
         ),
         NtpPreset(
             id = "google",
-            name = "Google Public NTP",
+            nameRes = R.string.preset_google_name,
             serverSpec = "time.google.com",
-            note = "Google 官方免费公共 NTP，可商用，无 SLA。",
-            caution = "Google 使用 leap smear，不建议与非 smear 源混用。",
+            noteRes = R.string.preset_google_note,
+            cautionRes = R.string.preset_google_caution,
         ),
         NtpPreset(
             id = "nist",
-            name = "NIST Official Time",
+            nameRes = R.string.preset_nist_name,
             serverSpec = "time.nist.gov",
-            note = "NIST 官方互联网授时服务，免费提供可追溯时间。",
+            noteRes = R.string.preset_nist_note,
         ),
     )
 

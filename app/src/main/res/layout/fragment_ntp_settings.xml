@@ -5,7 +5,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:clipToPadding="false"
-    android:paddingBottom="24dp">
+    android:paddingBottom="24dp"
+    android:scrollbars="none">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -17,21 +18,22 @@
             android:layout_height="wrap_content"
             android:background="@drawable/bg_glass_card"
             android:orientation="vertical"
-            android:padding="22dp">
+            android:padding="24dp">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="NTP 服务器"
+                android:text="@string/ntp_server_title"
                 android:textColor="@color/ink_deep"
-                android:textSize="18sp"
+                android:textSize="24sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="内置预设来自公开可商用或公共授时服务。自定义时支持 host、host:port 或多服务器列表。"
+                android:lineSpacingExtra="2dp"
+                android:text="@string/ntp_server_summary"
                 android:textColor="@color/ink_muted"
                 android:textSize="14sp" />
 
@@ -39,7 +41,7 @@
                 android:id="@+id/presetGroup"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="16dp"
                 app:chipSpacingHorizontal="8dp"
                 app:chipSpacingVertical="8dp"
                 app:singleSelection="true" />
@@ -48,22 +50,19 @@
                 android:id="@+id/presetNoteValue"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_glass_panel"
+                android:lineSpacingExtra="2dp"
+                android:padding="16dp"
                 android:textColor="@color/ink_muted"
                 android:textSize="14sp" />
 
             <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.TimeSync.TextInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:hint="NTP 服务器"
-                app:boxBackgroundColor="@color/glass_surface"
-                app:boxBackgroundMode="filled"
-                app:boxCornerRadiusBottomEnd="24dp"
-                app:boxCornerRadiusBottomStart="24dp"
-                app:boxCornerRadiusTopEnd="24dp"
-                app:boxCornerRadiusTopStart="24dp"
-                app:boxStrokeColor="@color/glass_stroke">
+                android:hint="@string/ntp_server_hint">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/serverEdit"
@@ -78,33 +77,25 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="16dp"
                 android:orientation="horizontal">
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/applyNtpButton"
+                    style="@style/Widget.TimeSync.Button.Primary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="改写系统 NTP"
-                    android:textAllCaps="false"
-                    android:textColor="@color/ink_deep"
-                    app:backgroundTint="@color/glass_sun"
-                    app:cornerRadius="20dp" />
+                    android:text="@string/apply_ntp_button" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/restoreNtpButton"
+                    style="@style/Widget.TimeSync.Button.Secondary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="12dp"
                     android:layout_weight="1"
-                    android:text="还原默认 NTP"
-                    android:textAllCaps="false"
-                    android:textColor="@color/ink_deep"
-                    app:backgroundTint="@color/glass_surface"
-                    app:cornerRadius="20dp"
-                    app:strokeColor="@color/glass_stroke"
-                    app:strokeWidth="1dp" />
+                    android:text="@string/restore_ntp_button" />
             </LinearLayout>
         </LinearLayout>
 
@@ -114,71 +105,262 @@
             android:layout_marginTop="18dp"
             android:background="@drawable/bg_glass_card"
             android:orientation="vertical"
-            android:padding="22dp">
+            android:padding="24dp">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="系统 NTP 当前状态"
+                android:text="@string/system_ntp_title"
                 android:textColor="@color/ink_deep"
-                android:textSize="18sp"
+                android:textSize="22sp"
                 android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/system_ntp_summary"
+                android:textColor="@color/ink_muted"
+                android:textSize="14sp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="16dp"
                 android:orientation="horizontal">
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/refreshSystemStateButton"
+                    style="@style/Widget.TimeSync.Button.Tonal"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="刷新系统状态"
-                    android:textAllCaps="false"
-                    android:textColor="@color/ink_deep"
-                    app:backgroundTint="@color/glass_cyan"
-                    app:cornerRadius="18dp" />
+                    android:text="@string/refresh_system_state_button" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/refreshSystemNetworkTimeButton"
+                    style="@style/Widget.TimeSync.Button.Secondary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="12dp"
                     android:layout_weight="1"
-                    android:text="请求系统校时"
-                    android:textAllCaps="false"
-                    android:textColor="@color/ink_deep"
-                    app:backgroundTint="@color/glass_surface"
-                    app:cornerRadius="18dp"
-                    app:strokeColor="@color/glass_stroke"
-                    app:strokeWidth="1dp" />
+                    android:text="@string/refresh_system_network_time_button" />
             </LinearLayout>
 
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="活动来源" android:textColor="@color/ink_muted" android:textSize="13sp" />
-            <TextView android:id="@+id/activeSourceValue" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="@color/ink_deep" android:textSize="15sp" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_glass_panel"
+                android:orientation="vertical"
+                android:padding="16dp">
 
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="活动服务器列表" android:textColor="@color/ink_muted" android:textSize="13sp" />
-            <TextView android:id="@+id/activeServersValue" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:fontFamily="monospace" android:textColor="@color/ink_deep" android:textSize="15sp" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/active_source_label"
+                    android:textColor="@color/ink_muted"
+                    android:textSize="13sp" />
 
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="当前覆写值" android:textColor="@color/ink_muted" android:textSize="13sp" />
-            <TextView android:id="@+id/overrideValue" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:fontFamily="monospace" android:textColor="@color/ink_deep" android:textSize="15sp" />
+                <TextView
+                    android:id="@+id/activeSourceValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textColor="@color/ink_deep"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="系统自动时间" android:textColor="@color/ink_muted" android:textSize="13sp" />
-            <TextView android:id="@+id/autoTimeValue" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="@color/ink_deep" android:textSize="15sp" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_glass_panel"
+                android:orientation="vertical"
+                android:padding="16dp">
 
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="NTP 超时" android:textColor="@color/ink_muted" android:textSize="13sp" />
-            <TextView android:id="@+id/timeoutValue" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="@color/ink_deep" android:textSize="15sp" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/active_servers_label"
+                    android:textColor="@color/ink_muted"
+                    android:textSize="13sp" />
 
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="最近成功服务器" android:textColor="@color/ink_muted" android:textSize="13sp" />
-            <TextView android:id="@+id/lastSuccessfulValue" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="@color/ink_deep" android:textSize="15sp" />
+                <TextView
+                    android:id="@+id/activeServersValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="monospace"
+                    android:textColor="@color/ink_deep"
+                    android:textSize="15sp" />
+            </LinearLayout>
 
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="缓存年龄" android:textColor="@color/ink_muted" android:textSize="13sp" />
-            <TextView android:id="@+id/cacheAgeValue" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="@color/ink_deep" android:textSize="15sp" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_glass_panel"
+                android:orientation="vertical"
+                android:padding="16dp">
 
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="状态摘要" android:textColor="@color/ink_muted" android:textSize="13sp" />
-            <TextView android:id="@+id/stateSummaryValue" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="@color/ink_deep" android:textSize="15sp" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/override_label"
+                    android:textColor="@color/ink_muted"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/overrideValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="monospace"
+                    android:textColor="@color/ink_deep"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_glass_panel"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/auto_time_label"
+                        android:textColor="@color/ink_muted"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/autoTimeValue"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:textColor="@color/ink_deep"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_glass_panel"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/timeout_label"
+                        android:textColor="@color/ink_muted"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/timeoutValue"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:textColor="@color/ink_deep"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_glass_panel"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/last_successful_label"
+                    android:textColor="@color/ink_muted"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/lastSuccessfulValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textColor="@color/ink_deep"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_glass_panel"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/cache_age_label"
+                        android:textColor="@color/ink_muted"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/cacheAgeValue"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:textColor="@color/ink_deep"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_glass_panel"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/state_summary_label"
+                        android:textColor="@color/ink_muted"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/stateSummaryValue"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:textColor="@color/ink_deep"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
         </LinearLayout>
 
         <LinearLayout
@@ -188,22 +370,32 @@
             android:layout_marginBottom="8dp"
             android:background="@drawable/bg_glass_card"
             android:orientation="vertical"
-            android:padding="22dp">
+            android:padding="24dp">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="系统诊断输出"
+                android:text="@string/raw_dump_title"
                 android:textColor="@color/ink_deep"
-                android:textSize="18sp"
+                android:textSize="22sp"
                 android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/raw_dump_summary"
+                android:textColor="@color/ink_muted"
+                android:textSize="14sp" />
 
             <TextView
                 android:id="@+id/rawDumpValue"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_glass_panel"
                 android:fontFamily="monospace"
+                android:padding="16dp"
                 android:textColor="@color/ink_muted"
                 android:textSize="13sp" />
         </LinearLayout>

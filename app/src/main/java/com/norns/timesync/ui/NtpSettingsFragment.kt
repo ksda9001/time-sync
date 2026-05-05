@@ -1,14 +1,17 @@
 package com.norns.timesync.ui
 
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.chip.Chip
 import com.google.android.material.snackbar.Snackbar
+import com.norns.timesync.R
 import com.norns.timesync.data.AppPreferences
 import com.norns.timesync.data.NtpPreset
 import com.norns.timesync.data.SystemNtpState
@@ -82,13 +85,12 @@ class NtpSettingsFragment : Fragment() {
         binding.presetGroup.removeAllViews()
         presets.forEach { preset ->
             val chip = Chip(requireContext()).apply {
-                text = preset.name
+                text = getString(preset.nameRes)
+                tag = preset.id
                 isCheckable = true
                 setEnsureMinTouchTargetSize(false)
-                chipBackgroundColor = android.content.res.ColorStateList.valueOf(
-                    androidx.core.content.ContextCompat.getColor(requireContext(), com.norns.timesync.R.color.glass_surface),
-                )
-                setTextColor(androidx.core.content.ContextCompat.getColor(requireContext(), com.norns.timesync.R.color.ink_deep))
+                chipBackgroundColor = ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.glass_surface))
+                setTextColor(ContextCompat.getColor(requireContext(), R.color.ink_deep))
                 setOnClickListener {
                     internalEditUpdate = true
                     binding.serverEdit.setText(preset.serverSpec)
@@ -103,7 +105,7 @@ class NtpSettingsFragment : Fragment() {
     }
 
     private suspend fun applySystemNtp() {
-        setBusy(true, "写入中...", "还原默认 NTP")
+        setBusy(true, applyLabel = getString(R.string.button_applying))
         try {
             repository.updateServerSpec(currentServerSpec())
             val result = repository.applySystemNtpOverride(interactivePermission = true)
@@ -115,7 +117,7 @@ class NtpSettingsFragment : Fragment() {
     }
 
     private suspend fun restoreSystemNtp() {
-        setBusy(true, "改写系统 NTP", "还原中...")
+        setBusy(true, restoreLabel = getString(R.string.button_restoring))
         try {
             val result = repository.restoreSystemNtpOverride(interactivePermission = true)
             refreshSystemState(interactivePermission = false, showFeedback = false)
@@ -126,7 +128,7 @@ class NtpSettingsFragment : Fragment() {
     }
 
     private suspend fun refreshSystemNetworkTime() {
-        setBusy(true, "改写系统 NTP", "还原默认 NTP")
+        setBusy(true, applyLabel = getString(R.string.refresh_system_network_time_button))
         try {
             val result = repository.refreshSystemNetworkTime(interactivePermission = true)
             refreshSystemState(interactivePermission = false, showFeedback = false)
@@ -137,12 +139,12 @@ class NtpSettingsFragment : Fragment() {
     }
 
     private suspend fun refreshSystemState(interactivePermission: Boolean, showFeedback: Boolean) {
-        setBusy(true, "改写系统 NTP", "还原默认 NTP")
+        setBusy(true, applyLabel = getString(R.string.refresh_system_state_button))
         try {
             val state = repository.refreshSystemNtpState(interactivePermission)
             renderSystemState(state)
             if (showFeedback) {
-                showMessage("系统 NTP 状态已更新")
+                showMessage(getString(R.string.message_system_ntp_state_updated))
             }
         } finally {
             setBusy(false)
@@ -151,16 +153,18 @@ class NtpSettingsFragment : Fragment() {
 
     private fun renderSystemState(state: SystemNtpState) {
         binding.activeSourceValue.text = state.activeSource
-        binding.activeServersValue.text = state.activeServerUris.takeIf { it.isNotEmpty() }?.joinToString("\n") ?: "未读取到活动服务器"
-        binding.overrideValue.text = if (state.overrideSpec.isBlank()) "当前没有 Settings.Global.NTP_SERVER 覆写" else state.overrideSpec
+        binding.activeServersValue.text = state.activeServerUris.takeIf { it.isNotEmpty() }?.joinToString("\n")
+            ?: getString(R.string.message_no_active_servers)
+        binding.overrideValue.text = if (state.overrideSpec.isBlank()) getString(R.string.message_no_override) else state.overrideSpec
         binding.autoTimeValue.text = when (state.autoTimeEnabled) {
-            true -> "已开启"
-            false -> "已关闭"
-            null -> "未知"
+            true -> getString(R.string.label_enabled)
+            false -> getString(R.string.label_disabled)
+            null -> getString(R.string.label_unknown)
         }
-        binding.timeoutValue.text = state.timeoutMillis?.let { "$it ms" } ?: "未设置"
-        binding.lastSuccessfulValue.text = state.lastSuccessfulServerUri ?: "暂无"
-        binding.cacheAgeValue.text = state.cacheAgeDescription ?: "暂无"
+        binding.timeoutValue.text = state.timeoutMillis?.let { getString(R.string.template_timeout_millis, it) }
+            ?: getString(R.string.label_not_set)
+        binding.lastSuccessfulValue.text = state.lastSuccessfulServerUri ?: getString(R.string.label_none_yet)
+        binding.cacheAgeValue.text = state.cacheAgeDescription ?: getString(R.string.label_none_yet)
         binding.stateSummaryValue.text = state.summary
         binding.rawDumpValue.text = state.rawDump.ifBlank { state.summary }
     }
@@ -171,15 +175,15 @@ class NtpSettingsFragment : Fragment() {
         renderPresetNote(matchedPreset)
         for (index in 0 until binding.presetGroup.childCount) {
             val chip = binding.presetGroup.getChildAt(index) as Chip
-            chip.isChecked = matchedPreset?.name == chip.text
+            chip.isChecked = matchedPreset?.id == chip.tag
         }
     }
 
     private fun renderPresetNote(preset: NtpPreset?) {
         binding.presetNoteValue.text = when {
-            preset == null -> "自定义服务器。支持单个地址或用 | 分隔的多服务器列表。"
-            preset.caution.isNullOrBlank() -> preset.note
-            else -> preset.note + "\n" + preset.caution
+            preset == null -> getString(R.string.message_custom_server_note)
+            preset.cautionRes == null -> getString(preset.noteRes)
+            else -> getString(preset.noteRes) + "\n" + getString(preset.cautionRes)
         }
     }
 
@@ -191,16 +195,16 @@ class NtpSettingsFragment : Fragment() {
 
     private fun setBusy(
         busy: Boolean,
-        applyLabel: String = "改写系统 NTP",
-        restoreLabel: String = "还原默认 NTP",
+        applyLabel: String = getString(R.string.apply_ntp_button),
+        restoreLabel: String = getString(R.string.restore_ntp_button),
     ) {
         this.busy = busy
         binding.applyNtpButton.isEnabled = !busy
         binding.restoreNtpButton.isEnabled = !busy
         binding.refreshSystemStateButton.isEnabled = !busy
         binding.refreshSystemNetworkTimeButton.isEnabled = !busy
-        binding.applyNtpButton.text = if (busy) applyLabel else "改写系统 NTP"
-        binding.restoreNtpButton.text = if (busy) restoreLabel else "还原默认 NTP"
+        binding.applyNtpButton.text = if (busy) applyLabel else getString(R.string.apply_ntp_button)
+        binding.restoreNtpButton.text = if (busy) restoreLabel else getString(R.string.restore_ntp_button)
     }
 
     private fun showMessage(message: String) {

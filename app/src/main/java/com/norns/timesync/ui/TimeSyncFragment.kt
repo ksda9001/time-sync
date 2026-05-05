@@ -16,13 +16,11 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.snackbar.Snackbar
 import com.norns.timesync.R
-import com.norns.timesync.data.AppPreferences
 import com.norns.timesync.data.SyncLogEntry
 import com.norns.timesync.databinding.FragmentTimeSyncBinding
 import com.norns.timesync.ntp.NtpSample
 import com.norns.timesync.shizuku.ShizukuManager
 import com.norns.timesync.sync.TimeSyncRepository
-import java.util.Date
 import kotlinx.coroutines.launch
 
 class TimeSyncFragment : Fragment() {
@@ -33,7 +31,7 @@ class TimeSyncFragment : Fragment() {
 
     private val intervalOptions = listOf(15, 30, 60, 180, 360, 720)
     private var latestSample: NtpSample? = null
-    private var latestMeta: String = "点击刷新采样，读取高精度 NTP 时间。"
+    private var latestMeta: String = ""
     private var busy: Boolean = false
 
     private val ticker = object : Runnable {
@@ -51,6 +49,7 @@ class TimeSyncFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         repository = TimeSyncRepository(requireContext())
+        latestMeta = getString(R.string.message_tap_refresh_to_sample)
         setupUi()
         renderStaticState()
         viewLifecycleOwner.lifecycleScope.launch {
@@ -60,11 +59,11 @@ class TimeSyncFragment : Fragment() {
             refreshServerSummary()
             if (latestSample == null) {
                 try {
-                    val measureResult = repository.measureNow(reasonLabel = "进入页面采样")
+                    val measureResult = repository.measureNow(getString(R.string.reason_enter_page_sample))
                     latestSample = measureResult.sample
-                    latestMeta = "服务器 ${measureResult.sample.serverLabel} · RTT ${UiFormatters.formatRtt(measureResult.sample.roundTripMillis)} · ${measureResult.sample.successfulSamples}/${measureResult.sample.requestedSamples} 次样本"
+                    latestMeta = UiFormatters.sampleMeta(requireContext(), measureResult.sample)
                 } catch (error: Throwable) {
-                    latestMeta = error.message ?: "NTP 采样失败"
+                    latestMeta = error.message ?: getString(R.string.error_ntp_measure_failed)
                 }
                 renderLiveClocks()
             }
@@ -94,7 +93,7 @@ class TimeSyncFragment : Fragment() {
     }
 
     private fun setupUi() {
-        val labels = intervalOptions.map(::intervalLabel)
+        val labels = intervalOptions.map { UiFormatters.intervalLabel(requireContext(), it) }
         binding.intervalMenu.setAdapter(ArrayAdapter(requireContext(), android.R.layout.simple_dropdown_item_1line, labels))
         binding.intervalMenu.setOnItemClickListener { _, _, position, _ ->
             repository.updateIntervalMinutes(intervalOptions[position])
@@ -121,7 +120,7 @@ class TimeSyncFragment : Fragment() {
         binding.periodicSwitch.setOnCheckedChangeListener(null)
         binding.bootSwitch.isChecked = repository.bootSyncEnabled()
         binding.periodicSwitch.isChecked = repository.scheduledSyncEnabled()
-        binding.intervalMenu.setText(intervalLabel(repository.syncIntervalMinutes()), false)
+        binding.intervalMenu.setText(UiFormatters.intervalLabel(requireContext(), repository.syncIntervalMinutes()), false)
         binding.bootSwitch.setOnCheckedChangeListener { _, isChecked ->
             repository.updateBootSyncEnabled(isChecked)
             viewLifecycleOwner.lifecycleScope.launch { refreshScheduleState() }
@@ -131,7 +130,7 @@ class TimeSyncFragment : Fragment() {
             viewLifecycleOwner.lifecycleScope.launch { refreshScheduleState() }
         }
         binding.exactPermissionButton.isVisible = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-        binding.scheduleSummaryValue.text = UiFormatters.scheduleSummary(scheduleState)
+        binding.scheduleSummaryValue.text = UiFormatters.scheduleSummary(requireContext(), scheduleState)
         renderLastRun()
         renderHistoryLogs(repository.logs())
         binding.chartView.submitEntries(repository.chartHistory())
@@ -139,17 +138,17 @@ class TimeSyncFragment : Fragment() {
     }
 
     private suspend fun refreshSample() {
-        setBusy(true, refreshLabel = "采样中...")
+        setBusy(true, refreshLabel = getString(R.string.button_sampling))
         try {
-            val result = repository.measureNow()
+            val result = repository.measureNow(getString(R.string.reason_manual_sample))
             latestSample = result.sample
-            latestMeta = "服务器 ${result.sample.serverLabel} · RTT ${UiFormatters.formatRtt(result.sample.roundTripMillis)} · ${result.sample.successfulSamples}/${result.sample.requestedSamples} 次样本"
+            latestMeta = UiFormatters.sampleMeta(requireContext(), result.sample)
             refreshHistory()
             renderLiveClocks()
             showMessage(result.message)
         } catch (error: Throwable) {
             latestSample = null
-            latestMeta = error.message ?: "NTP 采样失败"
+            latestMeta = error.message ?: getString(R.string.error_ntp_measure_failed)
             refreshHistory()
             renderLiveClocks()
             showMessage(latestMeta)
@@ -159,9 +158,9 @@ class TimeSyncFragment : Fragment() {
     }
 
     private suspend fun syncNow() {
-        setBusy(true, syncLabel = "同步中...")
+        setBusy(true, syncLabel = getString(R.string.button_syncing))
         try {
-            val result = repository.syncNow(reasonLabel = "手动同步", interactivePermission = true)
+            val result = repository.syncNow(reasonLabel = getString(R.string.reason_manual_sync), interactivePermission = true)
             latestSample = result.sample
             latestMeta = buildString {
                 append(result.message)
@@ -183,18 +182,18 @@ class TimeSyncFragment : Fragment() {
 
     private suspend fun refreshPrivilegeState() {
         val status = ShizukuManager.status()
-        binding.statusChip.text = status.label
+        binding.statusChip.text = UiFormatters.shizukuStatusLabel(requireContext(), status)
         binding.statusChip.setTextColor(ContextCompat.getColor(requireContext(), R.color.ink_deep))
-        binding.statusChip.backgroundTintList = android.content.res.ColorStateList.valueOf(
+        binding.statusChip.chipBackgroundColor = android.content.res.ColorStateList.valueOf(
             ContextCompat.getColor(requireContext(), UiFormatters.shizukuChipColor(status)),
         )
-        binding.privilegeValue.text = UiFormatters.shizukuDetail(status)
+        binding.privilegeValue.text = UiFormatters.shizukuDetail(requireContext(), status)
     }
 
     private suspend fun refreshScheduleState() {
         val state = repository.scheduleState()
-        binding.exactStatusValue.text = UiFormatters.exactAlarmSummary(state)
-        binding.scheduleSummaryValue.text = UiFormatters.scheduleSummary(state)
+        binding.exactStatusValue.text = UiFormatters.exactAlarmSummary(requireContext(), state)
+        binding.scheduleSummaryValue.text = UiFormatters.scheduleSummary(requireContext(), state)
         binding.exactPermissionButton.isVisible = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !state.exactPermissionGranted
     }
 
@@ -209,12 +208,13 @@ class TimeSyncFragment : Fragment() {
     }
 
     private fun renderLiveClocks() {
+        val placeholder = getString(R.string.placeholder_unset)
         val systemNow = System.currentTimeMillis()
         binding.systemTimeValue.text = UiFormatters.formatDateTime(systemNow)
         val sample = latestSample
         if (sample == null) {
-            binding.ntpTimeValue.text = "--"
-            binding.offsetValue.text = "--"
+            binding.ntpTimeValue.text = placeholder
+            binding.offsetValue.text = placeholder
             binding.sampleMetaValue.text = latestMeta
             return
         }
@@ -235,11 +235,14 @@ class TimeSyncFragment : Fragment() {
             }
             if (lastRun.offsetMillis != null || lastRun.roundTripMillis != null) {
                 append("\n")
-                append(lastRun.serverLabel)
-                append(" · ")
-                append(UiFormatters.formatOffset(lastRun.offsetMillis))
-                append(" · ")
-                append(UiFormatters.formatRtt(lastRun.roundTripMillis))
+                append(
+                    getString(
+                        R.string.template_log_meta,
+                        lastRun.serverLabel,
+                        UiFormatters.formatOffset(lastRun.offsetMillis),
+                        UiFormatters.formatRtt(lastRun.roundTripMillis),
+                    ),
+                )
             }
         }
     }
@@ -250,38 +253,34 @@ class TimeSyncFragment : Fragment() {
         val subset = entries.take(16)
         if (subset.isEmpty()) {
             binding.logsContainer.addView(inflater.inflate(R.layout.item_log_entry, binding.logsContainer, false).apply {
-                findViewById<android.widget.TextView>(R.id.logTitleValue).text = "暂无日志"
+                findViewById<android.widget.TextView>(R.id.logTitleValue).text = getString(R.string.empty_logs_title)
                 findViewById<android.widget.TextView>(R.id.logTimeValue).text = ""
-                findViewById<android.widget.TextView>(R.id.logMessageValue).text = "执行采样、同步或系统 NTP 操作后会在这里留下记录。"
+                findViewById<android.widget.TextView>(R.id.logMessageValue).text = getString(R.string.empty_logs_body)
                 findViewById<android.widget.TextView>(R.id.logMetaValue).text = ""
             })
             return
         }
         subset.forEach { entry ->
             val itemView = inflater.inflate(R.layout.item_log_entry, binding.logsContainer, false)
-            itemView.findViewById<android.widget.TextView>(R.id.logTitleValue).text = UiFormatters.logActionLabel(entry)
+            itemView.findViewById<android.widget.TextView>(R.id.logTitleValue).text = UiFormatters.logActionLabel(requireContext(), entry)
             itemView.findViewById<android.widget.TextView>(R.id.logTimeValue).text = UiFormatters.formatShortTime(entry.timestampMillis)
             itemView.findViewById<android.widget.TextView>(R.id.logMessageValue).text = entry.message
-            itemView.findViewById<android.widget.TextView>(R.id.logMetaValue).text = "${entry.serverLabel} · ${UiFormatters.formatOffset(entry.offsetMillis)} · ${UiFormatters.formatRtt(entry.roundTripMillis)}"
+            itemView.findViewById<android.widget.TextView>(R.id.logMetaValue).text = UiFormatters.logMeta(requireContext(), entry)
             binding.logsContainer.addView(itemView)
         }
     }
 
-    private fun setBusy(busy: Boolean, refreshLabel: String = "刷新采样", syncLabel: String = "同步 NTP 时间") {
+    private fun setBusy(
+        busy: Boolean,
+        refreshLabel: String = getString(R.string.refresh_button),
+        syncLabel: String = getString(R.string.sync_button),
+    ) {
         this.busy = busy
         binding.refreshButton.isEnabled = !busy
         binding.syncButton.isEnabled = !busy
         binding.exactPermissionButton.isEnabled = !busy
-        binding.refreshButton.text = if (busy) refreshLabel else "刷新采样"
-        binding.syncButton.text = if (busy) syncLabel else "同步 NTP 时间"
-    }
-
-    private fun intervalLabel(minutes: Int): String {
-        return when {
-            minutes < 60 -> "$minutes 分钟"
-            minutes % 60 == 0 -> "${minutes / 60} 小时"
-            else -> "$minutes 分钟"
-        }
+        binding.refreshButton.text = if (busy) refreshLabel else getString(R.string.refresh_button)
+        binding.syncButton.text = if (busy) syncLabel else getString(R.string.sync_button)
     }
 
     private fun requestExactAlarmPermission() {

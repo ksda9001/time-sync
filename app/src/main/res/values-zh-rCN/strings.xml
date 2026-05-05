@@ -1,0 +1,159 @@
+<resources>
+    <string name="app_name">时间同步</string>
+    <string name="header_eyebrow">高精度授时</string>
+    <string name="header_title">高精度 NTP 同步</string>
+    <string name="header_summary">对比系统时间与高精度网络时间，通过 Shizuku 执行校时，并管理系统 NTP 来源。</string>
+    <string name="tab_time_sync">同步</string>
+    <string name="tab_ntp_settings">NTP</string>
+
+    <string name="time_sync_title">实时校时</string>
+    <string name="time_sync_summary">查看系统时间、NTP 时间和当前偏移，并在需要时执行高精度时间同步。</string>
+    <string name="status_waiting_permission">等待授权</string>
+    <string name="current_server_label">当前采样来源</string>
+    <string name="system_time_label">系统时间</string>
+    <string name="ntp_time_label">NTP 时间</string>
+    <string name="offset_label">当前偏差</string>
+    <string name="sync_button">同步 NTP 时间</string>
+    <string name="refresh_button">刷新采样</string>
+    <string name="schedule_title">开机与周期同步</string>
+    <string name="schedule_summary_intro">支持开机后的补偿同步、精确定时，以及 Android 12+ 上的近似闹钟回退策略。</string>
+    <string name="exact_permission_button">开启精确定时</string>
+    <string name="boot_sync_switch">开机后自动尝试同步</string>
+    <string name="periodic_sync_switch">启用周期同步</string>
+    <string name="sync_interval_hint">同步间隔</string>
+    <string name="history_title">误差历史</string>
+    <string name="history_summary">查看近期偏移样本，观察时钟漂移趋势和网络抖动。</string>
+    <string name="logs_title">同步日志</string>
+    <string name="logs_summary">记录采样、同步、系统 NTP 改写以及调度任务的执行结果。</string>
+
+    <string name="ntp_server_title">NTP 服务器来源</string>
+    <string name="ntp_server_summary">选择内置公共 NTP 源，或输入自定义服务器列表，然后写入系统覆写值。</string>
+    <string name="ntp_server_hint">NTP 服务器或服务器列表</string>
+    <string name="apply_ntp_button">改写系统 NTP</string>
+    <string name="restore_ntp_button">还原默认 NTP</string>
+    <string name="system_ntp_title">系统 NTP 状态</string>
+    <string name="system_ntp_summary">读取当前活动来源、最近成功服务器、缓存年龄、超时时间和系统自动时间开关。</string>
+    <string name="refresh_system_state_button">刷新状态</string>
+    <string name="refresh_system_network_time_button">请求系统刷新</string>
+    <string name="active_source_label">活动来源</string>
+    <string name="active_servers_label">活动服务器</string>
+    <string name="override_label">当前覆写</string>
+    <string name="auto_time_label">自动时间</string>
+    <string name="timeout_label">NTP 超时</string>
+    <string name="last_successful_label">最近成功服务器</string>
+    <string name="cache_age_label">缓存年龄</string>
+    <string name="state_summary_label">状态摘要</string>
+    <string name="raw_dump_title">系统原始输出</string>
+    <string name="raw_dump_summary">`cmd network_time_update_service dump` 的原始输出，用于兼容性排查。</string>
+
+    <string name="placeholder_unset">--</string>
+    <string name="label_none">无</string>
+    <string name="label_not_available">不可用</string>
+    <string name="label_unknown">未知</string>
+    <string name="label_not_set">未设置</string>
+    <string name="label_enabled">已开启</string>
+    <string name="label_disabled">已关闭</string>
+    <string name="label_none_yet">暂无</string>
+
+    <string name="status_not_running">未运行</string>
+    <string name="status_root_backend">Root 后端</string>
+    <string name="status_shell_backend">Shell 后端</string>
+    <string name="status_connected">已连接</string>
+    <string name="template_status_uid">UID %1$d</string>
+    <string name="template_backend_uid">后端 UID：%1$s</string>
+
+    <string name="shizuku_detail_not_running">未检测到运行中的 Shizuku 或 Sui。系统时间同步、系统 NTP 覆写和系统状态读取当前不可用。</string>
+    <string name="shizuku_detail_permission_missing">Shizuku 已运行，但当前 App 还没有 shell 权限。首次执行同步或写入系统设置时会请求授权。</string>
+    <string name="shizuku_detail_root_backend">当前由 Root 后端执行特权操作，这通常更适合开机后的自动同步。</string>
+    <string name="shizuku_detail_shell_backend">当前由 ADB shell 后端执行特权操作。设备重启后通常需要重新启动 Shizuku。</string>
+
+    <string name="schedule_summary_disabled">周期同步已关闭。</string>
+    <string name="schedule_mode_exact">精确闹钟</string>
+    <string name="schedule_mode_inexact">近似闹钟</string>
+    <string name="schedule_mode_unscheduled">未调度</string>
+    <string name="schedule_pending">待调度</string>
+    <string name="template_schedule_next">%1$s · 下次计划 %2$s</string>
+    <string name="exact_alarm_granted">精确定时可用。</string>
+    <string name="exact_alarm_fallback">未授予精确定时权限，当前会回退到近似闹钟。</string>
+
+    <string name="empty_logs_title">暂无日志</string>
+    <string name="empty_logs_body">采样、同步和系统 NTP 操作都会在这里留下记录。</string>
+    <string name="message_tap_refresh_to_sample">点击刷新采样，读取高精度 NTP 时间。</string>
+    <string name="message_chart_empty">当前还没有足够的偏移样本。</string>
+    <string name="message_custom_server_note">自定义服务器列表。支持单个地址，也支持用 | 分隔多个服务器。</string>
+    <string name="message_system_ntp_state_updated">系统 NTP 状态已更新。</string>
+    <string name="message_no_active_servers">未读取到活动服务器。</string>
+    <string name="message_no_override">当前没有 Settings.Global.NTP_SERVER 覆写。</string>
+    <string name="message_requested_system_network_time_refresh">已请求系统立即刷新网络时间。</string>
+    <string name="message_system_ntp_updated">系统 NTP 服务器已更新。</string>
+    <string name="message_system_ntp_restored">系统 NTP 已恢复为 ROM 默认配置。</string>
+    <string name="message_state_summary_empty">已读取系统 NTP 状态，但没有更多诊断信息。</string>
+    <string name="last_run_waiting">等待首次同步</string>
+
+    <string name="button_sampling">采样中…</string>
+    <string name="button_syncing">同步中…</string>
+    <string name="button_applying">写入中…</string>
+    <string name="button_restoring">还原中…</string>
+
+    <string name="reason_enter_page_sample">进入页面采样</string>
+    <string name="reason_manual_sample">手动采样</string>
+    <string name="reason_manual_sync">手动同步</string>
+    <string name="reason_background_sync">后台同步</string>
+    <string name="reason_periodic_sync">定时同步</string>
+    <string name="reason_boot_sync">开机同步</string>
+    <string name="reason_boot_retry_sync">开机重试同步</string>
+    <string name="reason_system_ntp_override">系统 NTP 覆写</string>
+    <string name="reason_system_ntp_restore">系统 NTP 还原</string>
+    <string name="reason_system_network_refresh">系统网络时间刷新</string>
+    <string name="action_override_system_ntp">改写系统 NTP</string>
+    <string name="action_restore_system_ntp">还原默认 NTP</string>
+
+    <string name="error_unknown">未知错误</string>
+    <string name="error_internal">内部错误</string>
+    <string name="error_ntp_measure_failed">NTP 采样失败</string>
+    <string name="error_network_time_sample_failed">网络时间采样失败</string>
+    <string name="error_shizuku_not_running">Shizuku 或 Sui 未运行</string>
+    <string name="error_shizuku_permission_missing">缺少 Shizuku 权限</string>
+    <string name="error_system_rejected_set_time">系统拒绝设置时间</string>
+    <string name="error_system_rejected_write_ntp">系统拒绝写入 NTP 配置</string>
+    <string name="error_system_rejected_restore_ntp">系统拒绝还原 NTP 配置</string>
+    <string name="error_system_rejected_refresh_network_time">系统拒绝刷新网络时间</string>
+    <string name="error_refresh_system_network_time_failed">刷新系统网络时间失败</string>
+    <string name="error_read_system_ntp_failed">读取系统 NTP 状态失败</string>
+    <string name="error_read_system_ntp_unavailable">当前无法读取系统 NTP 详情。请先启动并授权 Shizuku。</string>
+    <string name="template_action_complete">%1$s完成</string>
+    <string name="template_action_failed">%1$s失败：%2$s</string>
+    <string name="template_sample_meta">服务器 %1$s · RTT %2$s · %3$d/%4$d 次样本</string>
+    <string name="template_log_meta">%1$s · %2$s · %3$s</string>
+    <string name="template_interval_minutes">%1$d 分钟</string>
+    <string name="template_interval_hours">%1$d 小时</string>
+    <string name="template_timeout_millis">%1$d ms</string>
+
+    <string name="source_unavailable">不可用</string>
+    <string name="source_rom_default">ROM 默认 config_ntpServers</string>
+    <string name="source_global_override">Settings.Global.NTP_SERVER 覆写</string>
+    <string name="source_invalid_override">覆写值无效，当前回退到 ROM 默认配置</string>
+    <string name="template_state_source">来源：%1$s</string>
+    <string name="template_state_active_servers">活动服务器：%1$s</string>
+    <string name="template_state_timeout">超时：%1$d ms</string>
+    <string name="template_state_auto_time_on">系统自动时间：已开启</string>
+    <string name="template_state_auto_time_off">系统自动时间：已关闭</string>
+    <string name="template_state_last_successful">最近成功服务器：%1$s</string>
+    <string name="template_state_cache_age">缓存年龄：%1$s</string>
+
+    <string name="log_action_sample">采样</string>
+    <string name="log_action_sync">手动同步</string>
+    <string name="log_action_periodic_sync">定时同步</string>
+    <string name="log_action_boot_sync">开机同步</string>
+    <string name="log_action_apply_system_ntp">改写系统 NTP</string>
+    <string name="log_action_restore_system_ntp">还原系统 NTP</string>
+    <string name="log_action_system_refresh">刷新系统网络时间</string>
+
+    <string name="preset_cloudflare_name">Cloudflare Time</string>
+    <string name="preset_cloudflare_note">Cloudflare 官方免费公共 NTP，依托全球 Anycast 网络。</string>
+    <string name="preset_google_name">Google Public NTP</string>
+    <string name="preset_google_note">Google 官方免费公共 NTP，可商用，但不提供 SLA。</string>
+    <string name="preset_google_caution">Google 使用 leap smear，不建议与非 smear 源混用。</string>
+    <string name="preset_nist_name">NIST Official Time</string>
+    <string name="preset_nist_note">NIST 官方互联网授时服务，提供可追溯的公共时间源。</string>
+</resources>

@@ -1,6 +1,8 @@
 package com.norns.timesync.sync
 
 import android.content.Context
+import androidx.annotation.StringRes
+import com.norns.timesync.R
 import com.norns.timesync.data.AppPreferences
 import com.norns.timesync.ntp.HighPrecisionNtpClient
 import com.norns.timesync.ntp.NtpSample
@@ -29,7 +31,11 @@ class SyncCoordinator(
             return SyncResult(
                 sample = null,
                 outcome = SyncOutcome.NETWORK_ERROR,
-                message = "$reasonLabel 失败：${error.message ?: "网络时间采样失败"}",
+                message = text(
+                    R.string.template_action_failed,
+                    reasonLabel,
+                    error.message ?: text(R.string.error_network_time_sample_failed),
+                ),
             )
         }
 
@@ -43,9 +49,9 @@ class SyncCoordinator(
                 sample = sample,
                 outcome = outcome,
                 message = when (outcome) {
-                    SyncOutcome.BACKEND_UNAVAILABLE -> "$reasonLabel 失败：Shizuku 或 Sui 未运行"
-                    SyncOutcome.PERMISSION_MISSING -> "$reasonLabel 失败：缺少 Shizuku 权限"
-                    else -> "$reasonLabel 失败"
+                    SyncOutcome.BACKEND_UNAVAILABLE -> text(R.string.template_action_failed, reasonLabel, text(R.string.error_shizuku_not_running))
+                    SyncOutcome.PERMISSION_MISSING -> text(R.string.template_action_failed, reasonLabel, text(R.string.error_shizuku_permission_missing))
+                    else -> text(R.string.template_action_failed, reasonLabel, text(R.string.error_unknown))
                 },
             )
         }
@@ -53,12 +59,20 @@ class SyncCoordinator(
         return try {
             val applied = ShizukuManager.setSystemTime(context, sample.referenceTimeMillis, sample.referenceElapsedRealtimeMillis)
             if (applied) {
-                SyncResult(sample, SyncOutcome.SUCCESS, "$reasonLabel 成功")
+                SyncResult(sample, SyncOutcome.SUCCESS, text(R.string.template_action_complete, reasonLabel))
             } else {
-                SyncResult(sample, SyncOutcome.SYSTEM_REJECTED, "$reasonLabel 失败：系统拒绝设置时间")
+                SyncResult(
+                    sample,
+                    SyncOutcome.SYSTEM_REJECTED,
+                    text(R.string.template_action_failed, reasonLabel, text(R.string.error_system_rejected_set_time)),
+                )
             }
         } catch (error: Throwable) {
-            SyncResult(sample, SyncOutcome.INTERNAL_ERROR, "$reasonLabel 失败：${error.message ?: "内部错误"}")
+            SyncResult(
+                sample,
+                SyncOutcome.INTERNAL_ERROR,
+                text(R.string.template_action_failed, reasonLabel, error.message ?: text(R.string.error_internal)),
+            )
         }
     }
 
@@ -66,47 +80,52 @@ class SyncCoordinator(
         val normalized = NtpServerSpecParser.normalizeOrDefault(serverSpec, preferences.serverSpec)
         preferences.serverSpec = normalized
         if (!ShizukuManager.ensurePermission(interactivePermission)) {
-            return permissionFailureResult("改写系统 NTP")
+            return permissionFailureResult(R.string.action_override_system_ntp)
         }
         return runCatching {
             val success = ShizukuManager.setNtpServer(context, normalized)
             if (success) {
                 preferences.cachedSystemNtpOverride = normalized
                 ShizukuManager.refreshNetworkTime(context)
-                OperationResult(true, "系统 NTP 服务器已更新")
+                OperationResult(true, text(R.string.message_system_ntp_updated))
             } else {
-                OperationResult(false, "系统拒绝写入 NTP 配置")
+                OperationResult(false, text(R.string.error_system_rejected_write_ntp))
             }
         }.getOrElse { error ->
-            OperationResult(false, error.message ?: "改写系统 NTP 失败")
+            OperationResult(false, error.message ?: text(R.string.template_action_failed, text(R.string.action_override_system_ntp), text(R.string.error_internal)))
         }
     }
 
     suspend fun restoreSystemNtpServer(interactivePermission: Boolean): OperationResult {
         if (!ShizukuManager.ensurePermission(interactivePermission)) {
-            return permissionFailureResult("还原默认 NTP")
+            return permissionFailureResult(R.string.action_restore_system_ntp)
         }
         return runCatching {
             val success = ShizukuManager.restoreNtpServer(context)
             if (success) {
                 preferences.cachedSystemNtpOverride = ""
                 ShizukuManager.refreshNetworkTime(context)
-                OperationResult(true, "系统 NTP 已还原为 ROM 默认配置")
+                OperationResult(true, text(R.string.message_system_ntp_restored))
             } else {
-                OperationResult(false, "系统拒绝还原 NTP 配置")
+                OperationResult(false, text(R.string.error_system_rejected_restore_ntp))
             }
         }.getOrElse { error ->
-            OperationResult(false, error.message ?: "还原默认 NTP 失败")
+            OperationResult(false, error.message ?: text(R.string.template_action_failed, text(R.string.action_restore_system_ntp), text(R.string.error_internal)))
         }
     }
 
-    private fun permissionFailureResult(actionLabel: String): OperationResult {
+    private fun permissionFailureResult(@StringRes actionLabelRes: Int): OperationResult {
+        val actionLabel = text(actionLabelRes)
         val message = if (!ShizukuManager.status().binderAlive) {
-            "$actionLabel 失败：Shizuku 或 Sui 未运行"
+            text(R.string.template_action_failed, actionLabel, text(R.string.error_shizuku_not_running))
         } else {
-            "$actionLabel 失败：缺少 Shizuku 权限"
+            text(R.string.template_action_failed, actionLabel, text(R.string.error_shizuku_permission_missing))
         }
         return OperationResult(false, message)
+    }
+
+    private fun text(@StringRes resId: Int, vararg args: Any): String {
+        return context.getString(resId, *args)
     }
 
     data class SyncResult(

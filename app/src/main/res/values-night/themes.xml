@@ -1,17 +1,31 @@
 <resources>
-    <style name="Theme.TimeSync" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.TimeSync" parent="Theme.Material3Expressive.DayNight.NoActionBar">
         <item name="colorPrimary">@color/glass_cyan</item>
-        <item name="colorOnPrimary">@color/ink_deep</item>
+        <item name="colorOnPrimary">@color/night_bg</item>
+        <item name="colorPrimaryContainer">@color/expressive_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/cream_bg</item>
+
         <item name="colorSecondary">@color/glass_sun</item>
-        <item name="colorOnSecondary">@color/ink_deep</item>
+        <item name="colorOnSecondary">@color/night_bg</item>
+        <item name="colorSecondaryContainer">@color/expressive_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/cream_bg</item>
+
+        <item name="colorTertiary">@color/glass_rose</item>
+        <item name="colorOnTertiary">@color/night_bg</item>
+        <item name="colorTertiaryContainer">@color/expressive_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/cream_bg</item>
+
+        <item name="colorSurface">@color/glass_surface</item>
+        <item name="colorSurfaceVariant">@color/expressive_surface_container_high</item>
+        <item name="colorOnSurface">@color/ink_deep</item>
+        <item name="colorOnSurfaceVariant">@color/expressive_on_surface_variant</item>
+        <item name="colorOutline">@color/glass_stroke</item>
+        <item name="colorOutlineVariant">@color/expressive_outline_variant</item>
+
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar">false</item>
-        <item name="android:windowBackground">@color/night_bg</item>
-        <item name="colorSurface">@color/night_surface</item>
-        <item name="colorSurfaceVariant">@color/night_bg</item>
-        <item name="colorOnSurface">@color/cream_bg</item>
-        <item name="colorOutline">@color/night_stroke</item>
+        <item name="android:windowBackground">@drawable/bg_surface_gradient</item>
     </style>
 </resources>

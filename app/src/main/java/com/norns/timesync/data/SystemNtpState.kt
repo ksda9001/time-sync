@@ -1,5 +1,7 @@
 package com.norns.timesync.data
 
+import android.content.Context
+import com.norns.timesync.R
 import com.norns.timesync.ntp.NtpServerSpecParser
 import java.time.Duration
 import org.json.JSONArray
@@ -37,10 +39,10 @@ data class SystemNtpState(
     }
 
     companion object {
-        fun unavailable(message: String): SystemNtpState {
+        fun unavailable(context: Context, message: String): SystemNtpState {
             return SystemNtpState(
                 available = false,
-                activeSource = "不可用",
+                activeSource = context.getString(R.string.source_unavailable),
                 overrideSpec = "",
                 overrideValid = false,
                 activeServerUris = emptyList(),
@@ -83,6 +85,7 @@ data class SystemNtpState(
         }
 
         fun fromPrivilegedSnapshot(
+            context: Context,
             overrideSpec: String,
             timeoutRaw: String,
             autoTimeRaw: String,
@@ -102,26 +105,32 @@ data class SystemNtpState(
             val cachedTime = dump.lineValue("mTimeResult=")
             val cacheAge = dump.lineValue("mTimeResult.getAgeMillis()=")
             val activeSource = when {
-                overrideSpec.isBlank() -> "ROM 默认 config_ntpServers"
-                overrideValid -> "Settings.Global.NTP_SERVER 覆写"
-                else -> "覆写值无效，当前回退到 ROM 默认配置"
+                overrideSpec.isBlank() -> context.getString(R.string.source_rom_default)
+                overrideValid -> context.getString(R.string.source_global_override)
+                else -> context.getString(R.string.source_invalid_override)
             }
             val summary = buildList {
-                add("来源: $activeSource")
+                add(context.getString(R.string.template_state_source, activeSource))
                 if (activeServerUris.isNotEmpty()) {
-                    add("活动服务器: ${activeServerUris.joinToString()}")
+                    add(context.getString(R.string.template_state_active_servers, activeServerUris.joinToString()))
                 }
                 if (timeoutMillis != null) {
-                    add("超时: ${timeoutMillis} ms")
+                    add(context.getString(R.string.template_state_timeout, timeoutMillis))
                 }
                 if (autoTimeEnabled != null) {
-                    add(if (autoTimeEnabled) "系统自动时间: 已开启" else "系统自动时间: 已关闭")
+                    add(
+                        if (autoTimeEnabled) {
+                            context.getString(R.string.template_state_auto_time_on)
+                        } else {
+                            context.getString(R.string.template_state_auto_time_off)
+                        },
+                    )
                 }
                 if (!lastSuccessful.isNullOrBlank()) {
-                    add("最近成功服务器: $lastSuccessful")
+                    add(context.getString(R.string.template_state_last_successful, lastSuccessful))
                 }
                 if (!cacheAge.isNullOrBlank()) {
-                    add("缓存年龄: $cacheAge")
+                    add(context.getString(R.string.template_state_cache_age, cacheAge))
                 }
             }.joinToString("\n")
             return SystemNtpState(
@@ -135,7 +144,7 @@ data class SystemNtpState(
                 lastSuccessfulServerUri = lastSuccessful,
                 cachedTimeResult = cachedTime,
                 cacheAgeDescription = cacheAge,
-                summary = summary.ifBlank { "已读取系统 NTP 状态，但没有更多诊断信息。" },
+                summary = summary.ifBlank { context.getString(R.string.message_state_summary_empty) },
                 rawDump = dump,
             )
         }

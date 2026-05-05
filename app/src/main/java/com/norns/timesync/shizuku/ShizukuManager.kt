@@ -178,15 +178,5 @@ object ShizukuManager : PrivilegedTimeBackend {
         val binderAlive: Boolean,
         val permissionGranted: Boolean,
         val backendUid: Int?,
-    ) {
-        val label: String
-            get() = when {
-                !binderAlive -> "Shizuku 未运行"
-                !permissionGranted -> "等待授权"
-                backendUid == 0 -> "Root 后端"
-                backendUid == 2_000 -> "Shell 后端"
-                backendUid != null -> "UID $backendUid"
-                else -> "已连接"
-            }
-    }
+    )
 }

@@ -2,9 +2,9 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="oval">
     <gradient
-        android:centerColor="#99FFE9B4"
-        android:endColor="#00FFE9B4"
+        android:centerColor="#88FFB84D"
+        android:endColor="#00FFB84D"
         android:gradientRadius="150dp"
-        android:startColor="#CCFFE9B4"
+        android:startColor="#CCFFB84D"
         android:type="radial" />
 </shape>

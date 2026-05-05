@@ -1,3 +1,159 @@
 <resources>
-    <string name="app_name">time sync</string>
+    <string name="app_name">Time Sync</string>
+    <string name="header_eyebrow">Precision time</string>
+    <string name="header_title">Precision NTP Sync</string>
+    <string name="header_summary">Compare system time with high-precision network time, sync through Shizuku, and manage the system NTP source.</string>
+    <string name="tab_time_sync">Sync</string>
+    <string name="tab_ntp_settings">NTP</string>
+
+    <string name="time_sync_title">Live Time Sync</string>
+    <string name="time_sync_summary">Inspect system time, NTP time, and current offset, then run a high-precision time sync when needed.</string>
+    <string name="status_waiting_permission">Waiting</string>
+    <string name="current_server_label">Current sample source</string>
+    <string name="system_time_label">System time</string>
+    <string name="ntp_time_label">NTP time</string>
+    <string name="offset_label">Current offset</string>
+    <string name="sync_button">Sync NTP Time</string>
+    <string name="refresh_button">Refresh Sample</string>
+    <string name="schedule_title">Boot and Periodic Sync</string>
+    <string name="schedule_summary_intro">Supports boot sync recovery, exact alarms, and Android 12+ fallback behavior for timed sync tasks.</string>
+    <string name="exact_permission_button">Enable Exact Alarm</string>
+    <string name="boot_sync_switch">Try to sync automatically after boot</string>
+    <string name="periodic_sync_switch">Enable periodic sync</string>
+    <string name="sync_interval_hint">Sync interval</string>
+    <string name="history_title">Offset History</string>
+    <string name="history_summary">Review recent offset samples to see drift trends and network jitter over time.</string>
+    <string name="logs_title">Sync Log</string>
+    <string name="logs_summary">Records measurements, sync attempts, system NTP changes, and scheduled task results.</string>
+
+    <string name="ntp_server_title">NTP Server Source</string>
+    <string name="ntp_server_summary">Choose a built-in public NTP source or enter a custom server list, then write it as the system override.</string>
+    <string name="ntp_server_hint">NTP server or server list</string>
+    <string name="apply_ntp_button">Override System NTP</string>
+    <string name="restore_ntp_button">Restore Default NTP</string>
+    <string name="system_ntp_title">System NTP State</string>
+    <string name="system_ntp_summary">Read the active source, the last successful server, cache age, timeout, and the system auto-time switch.</string>
+    <string name="refresh_system_state_button">Refresh State</string>
+    <string name="refresh_system_network_time_button">Request System Refresh</string>
+    <string name="active_source_label">Active source</string>
+    <string name="active_servers_label">Active servers</string>
+    <string name="override_label">Current override</string>
+    <string name="auto_time_label">Automatic time</string>
+    <string name="timeout_label">NTP timeout</string>
+    <string name="last_successful_label">Last successful server</string>
+    <string name="cache_age_label">Cache age</string>
+    <string name="state_summary_label">State summary</string>
+    <string name="raw_dump_title">Raw System Dump</string>
+    <string name="raw_dump_summary">Original output from `cmd network_time_update_service dump` for compatibility diagnostics.</string>
+
+    <string name="placeholder_unset">--</string>
+    <string name="label_none">None</string>
+    <string name="label_not_available">Not available</string>
+    <string name="label_unknown">Unknown</string>
+    <string name="label_not_set">Not set</string>
+    <string name="label_enabled">On</string>
+    <string name="label_disabled">Off</string>
+    <string name="label_none_yet">None yet</string>
+
+    <string name="status_not_running">Not running</string>
+    <string name="status_root_backend">Root backend</string>
+    <string name="status_shell_backend">Shell backend</string>
+    <string name="status_connected">Connected</string>
+    <string name="template_status_uid">UID %1$d</string>
+    <string name="template_backend_uid">Backend UID: %1$s</string>
+
+    <string name="shizuku_detail_not_running">Shizuku or Sui is not running. System time sync, system NTP override, and system state inspection are currently unavailable.</string>
+    <string name="shizuku_detail_permission_missing">Shizuku is running, but this app does not have shell permission yet. Permission will be requested when you first sync or write system settings.</string>
+    <string name="shizuku_detail_root_backend">Privileged actions are currently executed through the root backend, which is more stable for boot-time sync.</string>
+    <string name="shizuku_detail_shell_backend">Privileged actions are currently executed through the ADB shell backend. After a reboot, Shizuku usually needs to be started again.</string>
+
+    <string name="schedule_summary_disabled">Periodic sync is turned off.</string>
+    <string name="schedule_mode_exact">Exact alarm</string>
+    <string name="schedule_mode_inexact">Inexact alarm</string>
+    <string name="schedule_mode_unscheduled">Not scheduled</string>
+    <string name="schedule_pending">Pending</string>
+    <string name="template_schedule_next">%1$s · next at %2$s</string>
+    <string name="exact_alarm_granted">Exact alarm is available.</string>
+    <string name="exact_alarm_fallback">Exact alarm permission is missing, so scheduling currently falls back to an inexact alarm.</string>
+
+    <string name="empty_logs_title">No logs yet</string>
+    <string name="empty_logs_body">Measurements, sync actions, and system NTP changes will show up here.</string>
+    <string name="message_tap_refresh_to_sample">Tap refresh to read high-precision NTP time.</string>
+    <string name="message_chart_empty">Not enough offset samples yet.</string>
+    <string name="message_custom_server_note">Custom server list. Use one address or separate multiple servers with |.</string>
+    <string name="message_system_ntp_state_updated">System NTP state updated.</string>
+    <string name="message_no_active_servers">No active servers were detected.</string>
+    <string name="message_no_override">No Settings.Global.NTP_SERVER override is currently applied.</string>
+    <string name="message_requested_system_network_time_refresh">Requested an immediate system network time refresh.</string>
+    <string name="message_system_ntp_updated">System NTP server updated.</string>
+    <string name="message_system_ntp_restored">System NTP reverted to the ROM default configuration.</string>
+    <string name="message_state_summary_empty">System NTP state was read, but no additional diagnostics were available.</string>
+    <string name="last_run_waiting">Waiting for the first sync</string>
+
+    <string name="button_sampling">Sampling…</string>
+    <string name="button_syncing">Syncing…</string>
+    <string name="button_applying">Applying…</string>
+    <string name="button_restoring">Restoring…</string>
+
+    <string name="reason_enter_page_sample">Initial sample</string>
+    <string name="reason_manual_sample">Manual sample</string>
+    <string name="reason_manual_sync">Manual sync</string>
+    <string name="reason_background_sync">Background sync</string>
+    <string name="reason_periodic_sync">Periodic sync</string>
+    <string name="reason_boot_sync">Boot sync</string>
+    <string name="reason_boot_retry_sync">Boot retry sync</string>
+    <string name="reason_system_ntp_override">System NTP override</string>
+    <string name="reason_system_ntp_restore">System NTP restore</string>
+    <string name="reason_system_network_refresh">System network time refresh</string>
+    <string name="action_override_system_ntp">Override system NTP</string>
+    <string name="action_restore_system_ntp">Restore default NTP</string>
+
+    <string name="error_unknown">Unknown error</string>
+    <string name="error_internal">Internal error</string>
+    <string name="error_ntp_measure_failed">NTP measurement failed</string>
+    <string name="error_network_time_sample_failed">Network time measurement failed</string>
+    <string name="error_shizuku_not_running">Shizuku or Sui is not running</string>
+    <string name="error_shizuku_permission_missing">Shizuku permission is missing</string>
+    <string name="error_system_rejected_set_time">system rejected the time update</string>
+    <string name="error_system_rejected_write_ntp">system rejected the NTP configuration update</string>
+    <string name="error_system_rejected_restore_ntp">system rejected the NTP configuration restore</string>
+    <string name="error_system_rejected_refresh_network_time">system rejected the network time refresh</string>
+    <string name="error_refresh_system_network_time_failed">Refreshing system network time failed</string>
+    <string name="error_read_system_ntp_failed">Reading system NTP state failed</string>
+    <string name="error_read_system_ntp_unavailable">System NTP details are currently unavailable. Start and authorize Shizuku first.</string>
+    <string name="template_action_complete">%1$s complete</string>
+    <string name="template_action_failed">%1$s failed: %2$s</string>
+    <string name="template_sample_meta">Server %1$s · RTT %2$s · %3$d/%4$d samples</string>
+    <string name="template_log_meta">%1$s · %2$s · %3$s</string>
+    <string name="template_interval_minutes">%1$d min</string>
+    <string name="template_interval_hours">%1$d hr</string>
+    <string name="template_timeout_millis">%1$d ms</string>
+
+    <string name="source_unavailable">Unavailable</string>
+    <string name="source_rom_default">ROM default config_ntpServers</string>
+    <string name="source_global_override">Settings.Global.NTP_SERVER override</string>
+    <string name="source_invalid_override">Override value is invalid, so the system is falling back to the ROM default configuration</string>
+    <string name="template_state_source">Source: %1$s</string>
+    <string name="template_state_active_servers">Active servers: %1$s</string>
+    <string name="template_state_timeout">Timeout: %1$d ms</string>
+    <string name="template_state_auto_time_on">System automatic time: On</string>
+    <string name="template_state_auto_time_off">System automatic time: Off</string>
+    <string name="template_state_last_successful">Last successful server: %1$s</string>
+    <string name="template_state_cache_age">Cache age: %1$s</string>
+
+    <string name="log_action_sample">Sample</string>
+    <string name="log_action_sync">Manual sync</string>
+    <string name="log_action_periodic_sync">Periodic sync</string>
+    <string name="log_action_boot_sync">Boot sync</string>
+    <string name="log_action_apply_system_ntp">Override system NTP</string>
+    <string name="log_action_restore_system_ntp">Restore system NTP</string>
+    <string name="log_action_system_refresh">Refresh system network time</string>
+
+    <string name="preset_cloudflare_name">Cloudflare Time</string>
+    <string name="preset_cloudflare_note">Free public NTP from Cloudflare with a global Anycast network.</string>
+    <string name="preset_google_name">Google Public NTP</string>
+    <string name="preset_google_note">Free public NTP from Google for commercial use, without an SLA.</string>
+    <string name="preset_google_caution">Google uses leap smear, so it is best not to mix it with non-smear sources.</string>
+    <string name="preset_nist_name">NIST Official Time</string>
+    <string name="preset_nist_note">Official Internet time service from NIST with traceable public time.</string>
 </resources>

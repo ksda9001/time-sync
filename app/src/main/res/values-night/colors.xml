@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cream_bg">#FF10131D</color>
+    <color name="mist_bg">#FF161C2A</color>
+    <color name="ice_bg">#FF10252C</color>
+
+    <color name="glass_surface">#FF1C2134</color>
+    <color name="glass_surface_strong">#FF272D42</color>
+    <color name="glass_stroke">#33F7F2FF</color>
+
+    <color name="glass_cyan">#FFB6C4FF</color>
+    <color name="glass_sun">#FFFFC978</color>
+    <color name="glass_rose">#FFFFA89B</color>
+    <color name="glass_warning">#FFFF8F7C</color>
+
+    <color name="expressive_primary_container">#FF324C8F</color>
+    <color name="expressive_secondary_container">#FF6A4F1F</color>
+    <color name="expressive_tertiary_container">#FF6C433A</color>
+    <color name="expressive_surface_container">#FF1A1F31</color>
+    <color name="expressive_surface_container_high">#FF23283C</color>
+    <color name="expressive_surface_container_highest">#FF2B3147</color>
+    <color name="expressive_outline_variant">#FF464C63</color>
+    <color name="expressive_on_surface_variant">#FFBFC5D8</color>
+
+    <color name="ink_deep">#FFF5F1FF</color>
+    <color name="ink_muted">#FFB8BDD0</color>
+
+    <color name="night_bg">#FF10131D</color>
+    <color name="night_surface">#FF1C2134</color>
+    <color name="night_stroke">#33FFFFFF</color>
+</resources>

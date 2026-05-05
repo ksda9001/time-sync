@@ -2,11 +2,13 @@ package com.norns.timesync.data
 
 import android.content.Context
 import androidx.core.content.edit
+import com.norns.timesync.R
 import org.json.JSONArray
 
 class AppPreferences(context: Context) {
 
-    private val preferences = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    private val appContext = context.applicationContext
+    private val preferences = appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
     var serverSpec: String
         get() = preferences.getString(KEY_SERVER_SPEC, DEFAULT_SERVER_SPEC) ?: DEFAULT_SERVER_SPEC
@@ -60,8 +62,9 @@ class AppPreferences(context: Context) {
     }
 
     fun readLastRun(): LastRun {
+        val waiting = appContext.getString(R.string.last_run_waiting)
         return LastRun(
-            message = preferences.getString(KEY_LAST_RUN_MESSAGE, "等待首次同步") ?: "等待首次同步",
+            message = preferences.getString(KEY_LAST_RUN_MESSAGE, waiting) ?: waiting,
             timestampMillis = preferences.getLong(KEY_LAST_RUN_TIMESTAMP, 0L),
             offsetMillis = preferences.getString(KEY_LAST_RUN_OFFSET, null)?.toDoubleOrNull(),
             roundTripMillis = preferences.getString(KEY_LAST_RUN_RTT, null)?.toDoubleOrNull(),

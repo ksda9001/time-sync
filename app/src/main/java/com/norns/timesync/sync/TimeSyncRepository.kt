@@ -1,6 +1,8 @@
 package com.norns.timesync.sync
 
 import android.content.Context
+import androidx.annotation.StringRes
+import com.norns.timesync.R
 import com.norns.timesync.data.AppPreferences
 import com.norns.timesync.data.NtpPreset
 import com.norns.timesync.data.NtpPresets
@@ -55,9 +57,10 @@ class TimeSyncRepository(context: Context) {
 
     fun lastRun(): AppPreferences.LastRun = preferences.readLastRun()
 
-    suspend fun measureNow(reasonLabel: String = "手动采样"): MeasureResult {
+    suspend fun measureNow(reasonLabel: String = text(R.string.reason_manual_sample)): MeasureResult {
         return try {
             val sample = coordinator.measure(preferences.serverSpec)
+            val message = text(R.string.template_action_complete, reasonLabel)
             appendLog(
                 action = ACTION_SAMPLE,
                 success = true,
@@ -65,9 +68,9 @@ class TimeSyncRepository(context: Context) {
                 serverLabel = sample.serverLabel,
                 offsetMillis = sample.offsetMillis,
                 roundTripMillis = sample.roundTripMillis,
-                message = "$reasonLabel 完成",
+                message = message,
             )
-            MeasureResult(sample, "$reasonLabel 完成")
+            MeasureResult(sample, message)
         } catch (error: Throwable) {
             appendLog(
                 action = ACTION_SAMPLE,
@@ -76,7 +79,11 @@ class TimeSyncRepository(context: Context) {
                 serverLabel = preferences.serverSpec,
                 offsetMillis = null,
                 roundTripMillis = null,
-                message = "$reasonLabel 失败：${error.message ?: "NTP 采样失败"}",
+                message = text(
+                    R.string.template_action_failed,
+                    reasonLabel,
+                    error.message ?: text(R.string.error_ntp_measure_failed),
+                ),
             )
             throw error
         }
@@ -104,7 +111,7 @@ class TimeSyncRepository(context: Context) {
         appendLog(
             action = ACTION_APPLY_SYSTEM_NTP,
             success = result.success,
-            reason = "系统 NTP 覆写",
+            reason = text(R.string.reason_system_ntp_override),
             serverLabel = preferences.serverSpec,
             offsetMillis = null,
             roundTripMillis = null,
@@ -121,7 +128,7 @@ class TimeSyncRepository(context: Context) {
         appendLog(
             action = ACTION_RESTORE_SYSTEM_NTP,
             success = result.success,
-            reason = "系统 NTP 还原",
+            reason = text(R.string.reason_system_ntp_restore),
             serverLabel = preferences.serverSpec,
             offsetMillis = null,
             roundTripMillis = null,
@@ -134,45 +141,50 @@ class TimeSyncRepository(context: Context) {
     }
 
     suspend fun refreshSystemNetworkTime(interactivePermission: Boolean): SyncCoordinator.OperationResult {
+        val reason = text(R.string.reason_system_network_refresh)
         if (!ShizukuManager.ensurePermission(interactivePermission)) {
             val message = if (!ShizukuManager.status().binderAlive) {
-                "刷新系统网络时间失败：Shizuku 或 Sui 未运行"
+                text(R.string.template_action_failed, reason, text(R.string.error_shizuku_not_running))
             } else {
-                "刷新系统网络时间失败：缺少 Shizuku 权限"
+                text(R.string.template_action_failed, reason, text(R.string.error_shizuku_permission_missing))
             }
-            appendLog(ACTION_SYSTEM_REFRESH, false, "系统网络时间刷新", preferences.serverSpec, null, null, message)
+            appendLog(ACTION_SYSTEM_REFRESH, false, reason, preferences.serverSpec, null, null, message)
             return SyncCoordinator.OperationResult(false, message)
         }
         return runCatching {
             val success = ShizukuManager.refreshNetworkTime(appContext)
-            val message = if (success) "已请求系统立即刷新网络时间" else "系统拒绝刷新网络时间"
-            appendLog(ACTION_SYSTEM_REFRESH, success, "系统网络时间刷新", preferences.serverSpec, null, null, message)
+            val message = if (success) {
+                text(R.string.message_requested_system_network_time_refresh)
+            } else {
+                text(R.string.error_system_rejected_refresh_network_time)
+            }
+            appendLog(ACTION_SYSTEM_REFRESH, success, reason, preferences.serverSpec, null, null, message)
             if (success) {
                 refreshSystemNtpState(interactivePermission = false)
             }
             SyncCoordinator.OperationResult(success, message)
         }.getOrElse { error ->
-            val message = error.message ?: "刷新系统网络时间失败"
-            appendLog(ACTION_SYSTEM_REFRESH, false, "系统网络时间刷新", preferences.serverSpec, null, null, message)
+            val message = error.message ?: text(R.string.error_refresh_system_network_time_failed)
+            appendLog(ACTION_SYSTEM_REFRESH, false, reason, preferences.serverSpec, null, null, message)
             SyncCoordinator.OperationResult(false, message)
         }
     }
 
     suspend fun refreshSystemNtpState(interactivePermission: Boolean): SystemNtpState {
         if (!ShizukuManager.ensurePermission(interactivePermission)) {
-            return cachedSystemNtpState() ?: SystemNtpState.unavailable("当前无法读取系统 NTP 详情。请先启动并授权 Shizuku。")
+            return cachedSystemNtpState() ?: SystemNtpState.unavailable(appContext, text(R.string.error_read_system_ntp_unavailable))
         }
         return runCatching {
             val overrideSpec = ShizukuManager.getCurrentNtpServerOverride(appContext)
             val timeoutRaw = ShizukuManager.getGlobalSetting(appContext, "ntp_timeout")
             val autoTimeRaw = ShizukuManager.getGlobalSetting(appContext, "auto_time")
             val dump = ShizukuManager.dumpNetworkTimeService(appContext)
-            val state = SystemNtpState.fromPrivilegedSnapshot(overrideSpec, timeoutRaw, autoTimeRaw, dump)
+            val state = SystemNtpState.fromPrivilegedSnapshot(appContext, overrideSpec, timeoutRaw, autoTimeRaw, dump)
             preferences.cachedSystemNtpOverride = overrideSpec
             preferences.cachedSystemNtpStateJson = state.toJsonString()
             state
         }.getOrElse { error ->
-            cachedSystemNtpState() ?: SystemNtpState.unavailable(error.message ?: "读取系统 NTP 状态失败")
+            cachedSystemNtpState() ?: SystemNtpState.unavailable(appContext, error.message ?: text(R.string.error_read_system_ntp_failed))
         }
     }
 
@@ -230,6 +242,10 @@ class TimeSyncRepository(context: Context) {
                 message = message,
             ),
         )
+    }
+
+    private fun text(@StringRes resId: Int, vararg args: Any): String {
+        return appContext.getString(resId, *args)
     }
 
     data class MeasureResult(

@@ -63,13 +63,13 @@ class OffsetHistoryChartView @JvmOverloads constructor(
         super.onDraw(canvas)
         val content = RectF(dp(18f), dp(18f), width - dp(18f), height - dp(28f))
         if (entries.size < 2) {
-            canvas.drawText("暂无足够误差样本", content.left, content.centerY(), valuePaint)
+            canvas.drawText(context.getString(R.string.message_chart_empty), content.left, content.centerY(), valuePaint)
             return
         }
 
         val offsets = entries.mapNotNull { it.offsetMillis }
         if (offsets.size < 2) {
-            canvas.drawText("暂无足够误差样本", content.left, content.centerY(), valuePaint)
+            canvas.drawText(context.getString(R.string.message_chart_empty), content.left, content.centerY(), valuePaint)
             return
         }
 
