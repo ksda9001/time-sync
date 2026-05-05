@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cream_bg">#FFF7F1E8</color>
+    <color name="mist_bg">#FFEAF8FF</color>
+    <color name="ice_bg">#FFDFF7FB</color>
+    <color name="glass_surface">#99FFFFFF</color>
+    <color name="glass_stroke">#66FFFFFF</color>
+    <color name="glass_cyan">#FF8DE8F1</color>
+    <color name="glass_sun">#FFF5D48F</color>
+    <color name="glass_warning">#FFF3B4A8</color>
+    <color name="ink_deep">#FF17324A</color>
+    <color name="ink_muted">#CC33556F</color>
+    <color name="night_bg">#FF0E1C29</color>
+    <color name="night_surface">#33FFFFFF</color>
+    <color name="night_stroke">#30FFFFFF</color>
+</resources>

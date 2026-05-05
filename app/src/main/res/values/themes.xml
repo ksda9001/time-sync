@@ -1,0 +1,17 @@
+<resources>
+    <style name="Theme.TimeSync" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/glass_cyan</item>
+        <item name="colorOnPrimary">@color/ink_deep</item>
+        <item name="colorSecondary">@color/glass_sun</item>
+        <item name="colorOnSecondary">@color/ink_deep</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowBackground">@color/cream_bg</item>
+        <item name="colorSurface">@color/glass_surface</item>
+        <item name="colorSurfaceVariant">@color/mist_bg</item>
+        <item name="colorOnSurface">@color/ink_deep</item>
+        <item name="colorOutline">@color/glass_stroke</item>
+    </style>
+</resources>
